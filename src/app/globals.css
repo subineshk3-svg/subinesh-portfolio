@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #050505;
+  --bg-surface: #101014;
+  --bg-elevated: #16161d;
+  --accent-blue: #2563ff;
+  --accent-cyan: #00d9ff;
+  --text-primary: #ffffff;
+  --text-muted: #a0a0a0;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(0, 217, 255, 0.35);
+}
+
+@theme inline {
+  --color-deep-black: #050505;
+  --color-dark-charcoal: #101014;
+  --color-electric-blue: var(--accent-blue);
+  --color-neon-cyan: var(--accent-cyan);
+  --color-muted-grey: #a0a0a0;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(37, 99, 255, 0.45);
+  color: #ffffff;
+}
+
+/* Precision glass surface */
+.glass-panel {
+  background: rgba(16, 16, 20, 0.58);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-panel-strong {
+  background: rgba(10, 10, 14, 0.82);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Subtle futuristic grid backdrop */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Portrait edge mask blends dark portrait seamlessly into #050505 */
+.portrait-vignette {
+  mask-image: radial-gradient(ellipse 84% 88% at 50% 46%, #000 58%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 46%, #000 58%, transparent 100%);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.45);
+}
+
+/* Text gradient helper used sparingly on key headlines */
+.text-accent-gradient {
+  background: linear-gradient(120deg, #ffffff 10%, var(--accent-cyan) 55%, var(--accent-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
